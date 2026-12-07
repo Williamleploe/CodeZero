@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leçon — CodeZéro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="lecon">
+  <header class="entete">
+    <a href="index.html" class="logo">Code<span>Zéro</span></a>
+    <button class="bouton-theme" id="bouton-theme" aria-label="Changer de thème">🌙</button>
+  </header>
+
+  <main class="conteneur">
+    <a id="lien-retour" class="retour" href="index.html">← Retour</a>
+
+    <article class="lecon">
+      <p id="lecon-numero" class="sur-titre"></p>
+      <h1 id="lecon-titre"></h1>
+      <div id="lecon-explication" class="explication"></div>
+
+      <h2>Exemple</h2>
+      <div class="bloc-exemple">
+        <pre><code id="lecon-exemple"></code></pre>
+        <button id="bouton-copier" class="bouton bouton-secondaire">Essayer cet exemple</button>
+      </div>
+
+      <h2>À toi de jouer</h2>
+      <p id="exercice-consigne" class="consigne"></p>
+
+      <div class="zone-code">
+        <div class="editeur">
+          <div class="barre">
+            <span id="nom-fichier">main</span>
+            <div class="actions">
+              <button id="bouton-reset" class="bouton bouton-secondaire">Réinitialiser</button>
+              <button id="bouton-executer" class="bouton">▶ Exécuter</button>
+              <button id="bouton-verifier" class="bouton bouton-succes">✓ Vérifier</button>
+            </div>
+          </div>
+          <textarea id="editeur" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <div class="resultat">
+          <div class="barre"><span>Résultat</span></div>
+          <pre id="sortie" class="sortie">Clique sur « Exécuter » pour voir le résultat.</pre>
+          <iframe id="apercu" class="apercu" title="Aperçu HTML" sandbox="allow-scripts" hidden></iframe>
+        </div>
+      </div>
+
+      <p id="message" class="message" hidden></p>
+
+      <nav class="navigation-lecons">
+        <a id="lien-precedent" class="bouton bouton-secondaire">← Précédente</a>
+        <a id="lien-suivant" class="bouton">Suivante →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="pied">Projet portfolio — fait avec HTML, CSS et JavaScript.</footer>
+
+  <script src="js/lecons.js"></script>
+  <script src="js/executeurs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
