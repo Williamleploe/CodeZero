@@ -4,61 +4,105 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leçon — CodeZéro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="lecon">
   <header class="entete">
-    <a href="index.html" class="logo">Code<span>Zéro</span></a>
-    <button class="bouton-theme" id="bouton-theme" aria-label="Changer de thème">🌙</button>
+    <a href="index.html" class="logo"><span class="logo-robot" data-mascotte></span><span>Code<span class="z">Zéro</span></span></a>
+    <div class="entete-droite">
+      <div class="pastille-xp" id="pastille-xp"></div>
+      <button class="bouton-theme" id="bouton-theme" aria-label="Changer de thème">🌙</button>
+    </div>
   </header>
 
-  <main class="conteneur">
-    <a id="lien-retour" class="retour" href="index.html">← Retour</a>
+  <main class="conteneur conteneur-lecon">
+    <div class="haut-lecon">
+      <a id="lien-retour" class="retour" href="index.html">← Retour</a>
+      <div id="points-lecons" class="points-lecons"></div>
+    </div>
 
-    <article class="lecon">
-      <p id="lecon-numero" class="sur-titre"></p>
-      <h1 id="lecon-titre"></h1>
-      <div id="lecon-explication" class="explication"></div>
+    <h1 id="lecon-titre" class="titre-lecon"></h1>
 
-      <h2>Exemple</h2>
-      <div class="bloc-exemple">
+    <!-- Bip explique, bulle par bulle -->
+    <section class="explication">
+      <div id="mascotte-lecon" class="mascotte-zone"></div>
+      <div class="bulle bulle-gauche">
+        <div id="bulle-texte" class="bulle-texte"></div>
+        <div class="bulle-bas">
+          <div id="bulle-compteur" class="bulle-compteur"></div>
+          <button id="bouton-bulle" class="bouton">Suivant 👉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exemple + mission (apparaît quand on a tout lu) -->
+    <div id="suite" hidden>
+      <section class="carte bloc">
+        <h2>👀 Regarde l'exemple</h2>
         <pre><code id="lecon-exemple"></code></pre>
-        <button id="bouton-copier" class="bouton bouton-secondaire">Essayer cet exemple</button>
-      </div>
+        <button id="bouton-copier" class="bouton bouton-blanc">▶ Essayer l'exemple</button>
+      </section>
 
-      <h2>À toi de jouer</h2>
-      <p id="exercice-consigne" class="consigne"></p>
+      <section class="carte bloc" id="mission">
+        <h2>🎯 Ta mission</h2>
+        <p id="exercice-consigne" class="consigne"></p>
 
-      <div class="zone-code">
-        <div class="editeur">
-          <div class="barre">
-            <span id="nom-fichier">main</span>
-            <div class="actions">
-              <button id="bouton-reset" class="bouton bouton-secondaire">Réinitialiser</button>
-              <button id="bouton-executer" class="bouton">▶ Exécuter</button>
-              <button id="bouton-verifier" class="bouton bouton-succes">✓ Vérifier</button>
+        <div class="zone-code">
+          <div class="editeur">
+            <div class="barre">
+              <span id="nom-fichier">main</span>
+              <button id="bouton-reset" class="petit-bouton" title="Remettre le code du début">↺ Recommencer</button>
             </div>
+            <textarea id="editeur" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ton code"></textarea>
           </div>
-          <textarea id="editeur" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="resultat">
+            <div class="barre"><span>Résultat</span><span>Ctrl + Entrée = lancer</span></div>
+            <pre id="sortie" class="sortie">Clique sur « ▶ Lancer » pour voir ce que fait ton code.</pre>
+            <iframe id="apercu" class="apercu" title="Aperçu de ta page" sandbox="allow-scripts" hidden></iframe>
+          </div>
         </div>
-        <div class="resultat">
-          <div class="barre"><span>Résultat</span></div>
-          <pre id="sortie" class="sortie">Clique sur « Exécuter » pour voir le résultat.</pre>
-          <iframe id="apercu" class="apercu" title="Aperçu HTML" sandbox="allow-scripts" hidden></iframe>
+
+        <div class="actions-mission">
+          <button id="bouton-executer" class="bouton bouton-blanc">▶ Lancer</button>
+          <button id="bouton-verifier" class="bouton bouton-vert">✓ Vérifier ma mission</button>
+          <button id="bouton-indice" class="bouton bouton-jaune">💡 Un indice</button>
+          <button id="bouton-solution" class="bouton bouton-rose" hidden>🆘 Voir la solution</button>
         </div>
-      </div>
 
-      <p id="message" class="message" hidden></p>
+        <div id="aide" class="aide" hidden>
+          <div id="aide-mascotte"></div>
+          <p id="aide-texte"></p>
+        </div>
+      </section>
+    </div>
 
-      <nav class="navigation-lecons">
-        <a id="lien-precedent" class="bouton bouton-secondaire">← Précédente</a>
-        <a id="lien-suivant" class="bouton">Suivante →</a>
-      </nav>
-    </article>
+    <nav class="navigation-lecons">
+      <a id="lien-precedent" class="bouton bouton-blanc">← Précédente</a>
+      <a id="lien-suivant" class="bouton">Suivante →</a>
+    </nav>
   </main>
 
-  <footer class="pied">Projet portfolio — fait avec HTML, CSS et JavaScript.</footer>
+  <!-- Fenêtre de victoire -->
+  <div id="fenetre-bravo" class="fenetre" hidden>
+    <div class="fenetre-contenu carte" role="dialog" aria-modal="true" aria-labelledby="bravo-titre">
+      <div id="mascotte-bravo"></div>
+      <h2 id="bravo-titre">Bravo ! 🎉</h2>
+      <p id="bravo-texte"></p>
+      <div class="fenetre-actions">
+        <button id="bouton-rester" class="bouton bouton-blanc">Rester ici</button>
+        <a id="bouton-continuer" class="bouton bouton-vert">Leçon suivante →</a>
+      </div>
+    </div>
+  </div>
 
+  <footer class="pied">Fait avec ❤️ en HTML, CSS et JavaScript.</footer>
+
+  <script src="js/mascotte.js"></script>
+  <script src="js/confettis.js"></script>
   <script src="js/lecons.js"></script>
   <script src="js/executeurs.js"></script>
   <script src="js/app.js"></script>

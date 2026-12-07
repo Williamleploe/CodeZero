@@ -1,7 +1,49 @@
 /*
  * Les "exécuteurs" lancent le code de l'élève et renvoient ce qu'il a affiché.
- * Chacun renvoie une Promise<string>.
+ * Quand il y a une erreur, on l'explique avec des mots simples.
  */
+
+// ----- Erreurs JavaScript expliquées simplement -----
+function erreurJSSimple(e) {
+  const msg = e.message;
+  let explication;
+
+  if (e.name === "ReferenceError") {
+    const nom = (msg.match(/^(\S+) is not defined/) || [])[1] || "ce mot";
+    explication = `🤔 Je ne connais pas « ${nom} ».\nTu as bien créé cette boîte avec let ? Vérifie l'orthographe (les majuscules comptent !).\nSi c'est du texte, mets-le entre guillemets " ".`;
+  } else if (e.name === "SyntaxError") {
+    if (/string|Invalid or unexpected token/i.test(msg)) explication = `✏️ Il manque sûrement un guillemet " quelque part.`;
+    else if (/missing \)/i.test(msg)) explication = "✏️ Il manque une parenthèse fermante ).";
+    else if (/end of input/i.test(msg)) explication = "✏️ Il manque une accolade } ou une parenthèse ) à la fin.";
+    else explication = "✏️ Il y a une petite faute de frappe dans ton code.\nVérifie les guillemets \" \", les parenthèses ( ) et les accolades { }.";
+  } else {
+    explication = "😵 Oups, quelque chose ne va pas dans ton code.";
+  }
+  return `${explication}\n\n(message de l'ordi : ${e.name}: ${msg})`;
+}
+
+// ----- Erreurs Python expliquées simplement -----
+function erreurPythonSimple(message) {
+  const derniere = String(message).trim().split("\n").pop();
+  let explication;
+
+  if (/^IndentationError/.test(derniere)) {
+    explication = "↹ Problème de décalage !\nLes lignes à l'intérieur d'un if ou d'un for doivent commencer par un décalage (touche Tab).";
+  } else if (/^NameError/.test(derniere)) {
+    const nom = (derniere.match(/name '([^']+)'/) || [])[1] || "ce mot";
+    explication = `🤔 Je ne connais pas « ${nom} ».\nTu as bien créé cette boîte avant ? Vérifie l'orthographe.\nSi c'est du texte, mets-le entre guillemets " ".`;
+  } else if (/^SyntaxError/.test(derniere)) {
+    if (/unterminated string|EOL/i.test(derniere)) explication = `✏️ Il manque un guillemet " pour fermer ton texte.`;
+    else if (/was never closed/i.test(derniere)) explication = "✏️ Il manque une parenthèse fermante ).";
+    else if (/expected ':'/i.test(derniere)) explication = "✏️ Il manque les deux-points : à la fin de la ligne du if, du else ou du for.";
+    else explication = "✏️ Il y a une petite faute de frappe dans ton code.\nVérifie les guillemets, les parenthèses et les deux-points.";
+  } else if (/^TypeError/.test(derniere)) {
+    explication = "🧩 Tu mélanges du texte et des nombres ?\nDans print, sépare-les avec une virgule.";
+  } else {
+    explication = "😵 Oups, quelque chose ne va pas dans ton code.";
+  }
+  return `${explication}\n\n(message de l'ordi : ${derniere})`;
+}
 
 // ----- JavaScript : on remplace console.log pour récupérer ce qui est affiché -----
 async function executerJS(code) {
@@ -18,7 +60,7 @@ async function executerJS(code) {
   try {
     new Function("console", code)(fausseConsole);
   } catch (e) {
-    lignes.push(`❌ ${e.name} : ${e.message}`);
+    lignes.push(erreurJSSimple(e));
   }
   return lignes.join("\n");
 }
@@ -34,7 +76,7 @@ function chargerPython() {
       script.onload = () => loadPyodide().then(resoudre, rejeter);
       script.onerror = () => {
         pyodidePret = null; // pour pouvoir réessayer
-        rejeter(new Error("Impossible de charger Python (connexion internet ?)"));
+        rejeter(new Error("Impossible de réveiller Python. Vérifie ta connexion internet !"));
       };
       document.head.append(script);
     });
@@ -51,9 +93,7 @@ async function executerPython(code) {
   try {
     await pyodide.runPythonAsync(code);
   } catch (e) {
-    // On ne garde que la dernière ligne de l'erreur, plus lisible pour un débutant
-    const derniere = String(e.message).trim().split("\n").pop();
-    lignes.push("❌ " + derniere);
+    lignes.push(erreurPythonSimple(e.message));
   }
   return lignes.join("\n");
 }

@@ -3,29 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CodeZéro — Apprendre à coder depuis zéro</title>
+  <title>CodeZéro — Apprends à coder en t'amusant</title>
+  <meta name="description" content="Apprends les bases du code (HTML, CSS, JavaScript, Python) avec Bip le robot : des leçons très simples et des missions à réussir.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="accueil">
   <header class="entete">
-    <a href="index.html" class="logo">Code<span>Zéro</span></a>
-    <button class="bouton-theme" id="bouton-theme" aria-label="Changer de thème">🌙</button>
+    <a href="index.html" class="logo"><span class="logo-robot" data-mascotte></span><span>Code<span class="z">Zéro</span></span></a>
+    <div class="entete-droite">
+      <div class="pastille-xp" id="pastille-xp"></div>
+      <button class="bouton-theme" id="bouton-theme" aria-label="Changer de thème">🌙</button>
+    </div>
   </header>
 
   <main class="conteneur">
     <section class="hero">
-      <h1>Apprends à coder,<br><span class="accent">en partant de zéro.</span></h1>
-      <p>Des leçons courtes, des exemples simples et un éditeur directement dans la page pour tester ton code tout de suite.</p>
+      <div class="hero-texte">
+        <span class="etiquette">100 % gratuit · 0 prise de tête</span>
+        <h1>Apprends à coder<br><span class="surligne">en t'amusant !</span></h1>
+        <p class="hero-sous">Pas besoin d'être un génie. <strong>Bip</strong> le robot t'explique tout, petit à petit, avec des mots simples.</p>
+        <a href="#mondes" class="bouton bouton-gros">C'est parti ! 🚀</a>
+      </div>
+      <div class="hero-mascotte">
+        <div class="bulle bulle-haut">Salut ! Moi c'est <strong>Bip</strong> 👋<br>On code ensemble ?</div>
+        <div id="mascotte-accueil" class="mascotte-zone" data-mascotte></div>
+      </div>
     </section>
 
-    <h2 class="titre-section">Choisis un langage</h2>
-    <section class="grille-langages" id="grille-langages">
-      <!-- Rempli par js/app.js -->
+    <section class="carte profil" id="profil"></section>
+
+    <h2 class="titre-section" id="mondes">🗺️ Choisis ton monde</h2>
+    <section class="grille-mondes" id="grille-mondes"></section>
+
+    <h2 class="titre-section">🤔 Comment ça marche ?</h2>
+    <section class="etapes-explication">
+      <div class="carte etape-explication">
+        <div class="gros-emoji">📖</div>
+        <h3>1. Lis</h3>
+        <p>Bip t'explique une idée en quelques phrases, pas plus.</p>
+      </div>
+      <div class="carte etape-explication">
+        <div class="gros-emoji">⌨️</div>
+        <h3>2. Essaie</h3>
+        <p>Tu écris ton code et tu vois le résultat tout de suite.</p>
+      </div>
+      <div class="carte etape-explication">
+        <div class="gros-emoji">⭐</div>
+        <h3>3. Gagne</h3>
+        <p>Réussis la mission pour gagner des XP et monter de niveau !</p>
+      </div>
     </section>
   </main>
 
-  <footer class="pied">Projet portfolio — fait avec HTML, CSS et JavaScript.</footer>
+  <footer class="pied">Fait avec ❤️ en HTML, CSS et JavaScript.</footer>
 
+  <script src="js/mascotte.js"></script>
   <script src="js/lecons.js"></script>
   <script src="js/app.js"></script>
 </body>
